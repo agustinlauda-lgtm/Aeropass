@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Shared trip itineraries: open read & write for trip members with the link
+    match /trips/{tripId} {
+      allow read, write: if true;
+      
+      match /photos/{photoId} {
+        allow read, write: if true;
+      }
+    }
+    
+    // Dedicated photo storage documents per destination (each doc gets its own 1MB quota)
+    match /trip_photos/{photoId} {
+      allow read, write: if true;
+    }
+  }
+}
+

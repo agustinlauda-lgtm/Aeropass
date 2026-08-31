@@ -1,0 +1,6 @@
+{
+  "name": "AeroPass - Gestor de Viajes",
+  "description": "Aplicación móvil y web de gestión de viajes con tarjeta de embarque interactiva, ficha de destinos turísticos, modo offline y sincronización de itinerario.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

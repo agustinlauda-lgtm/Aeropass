@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "TripData": {
+      "title": "TripData",
+      "description": "Shared travel itinerary containing flights, destinations, attractions, documents and custom notes.",
+      "type": "object",
+      "properties": {
+        "flights": {
+          "type": "array",
+          "description": "List of flight legs and boarding pass details"
+        },
+        "trains": {
+          "type": "array",
+          "description": "List of train journeys, high-speed rail tickets and platform details"
+        },
+        "destinations": {
+          "type": "array",
+          "description": "List of travel destinations and attractions"
+        },
+        "itinerary": {
+          "type": "array",
+          "description": "Day-by-day itinerary activities"
+        },
+        "documents": {
+          "type": "array",
+          "description": "Travel documents and passes"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last update"
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Name or identifier of person who made the update"
+        }
+      },
+      "required": ["flights", "destinations", "documents", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/trips/{tripId}": {
+      "schema": "TripData",
+      "description": "Shared trip itinerary document synchronized in real time across all users with the link."
+    },
+    "/trip_photos/{photoId}": {
+      "schema": "DestinationPhoto",
+      "description": "Individual high-resolution optimized photo per destination for real-time syncing across all devices."
+    }
+  }
+}
