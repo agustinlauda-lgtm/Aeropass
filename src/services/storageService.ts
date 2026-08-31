@@ -2,12 +2,12 @@ import { Flight, TrainJourney, Destination, DocumentPass, ItineraryActivity, Acc
 import { INITIAL_FLIGHTS, INITIAL_TRAINS, INITIAL_DESTINATIONS, INITIAL_DOCUMENTS, INITIAL_ITINERARY, INITIAL_ACCOMMODATIONS } from '../data/mockTripData';
 
 const STORAGE_KEYS = {
-  FLIGHTS: 'aeropass_flights_v3',
-  TRAINS: 'aeropass_trains_v6',
-  ACCOMMODATIONS: 'aeropass_accommodations_v1',
-  DESTINATIONS: 'aeropass_destinations_v2',
-  DOCUMENTS: 'aeropass_documents_v2',
-  ITINERARY: 'aeropass_itinerary_v3',
+  FLIGHTS: 'aeropass_flights_v10_full',
+  TRAINS: 'aeropass_trains_v10_full',
+  ACCOMMODATIONS: 'aeropass_accommodations_v10_full',
+  DESTINATIONS: 'aeropass_destinations_v10_full',
+  DOCUMENTS: 'aeropass_documents_v10_full',
+  ITINERARY: 'aeropass_itinerary_v10_full',
   OFFLINE_MODE_FLAG: 'aeropass_offline_mode',
   ACTIVE_TRIP_TITLE: 'aeropass_trip_title',
 };
