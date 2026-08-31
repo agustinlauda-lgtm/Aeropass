@@ -873,6 +873,8 @@ export default function App() {
                 onResetAll={handleResetData}
                 onShowToast={showToast}
                 onNavigateToTab={(tab) => setActiveTab(tab as any)}
+                onForceCloudPush={handleForceCloudPush}
+                onPullFromCloud={handlePullFromCloud}
               />
             </motion.div>
           )}

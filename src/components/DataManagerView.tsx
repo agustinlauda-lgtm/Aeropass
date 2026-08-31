@@ -68,6 +68,8 @@ interface DataManagerViewProps {
   onResetAll?: () => void;
   onShowToast?: (msg: string) => void;
   onNavigateToTab?: (tab: string) => void;
+  onForceCloudPush?: () => void;
+  onPullFromCloud?: () => void;
 }
 
 export const DataManagerView: React.FC<DataManagerViewProps> = ({
@@ -87,6 +89,8 @@ export const DataManagerView: React.FC<DataManagerViewProps> = ({
   onResetAll,
   onShowToast = (_msg: string) => {},
   onNavigateToTab,
+  onForceCloudPush,
+  onPullFromCloud,
 }) => {
   const notify = (msg: string) => {
     if (typeof onShowToast === 'function') {
@@ -538,11 +542,31 @@ export const DataManagerView: React.FC<DataManagerViewProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-auto">
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            {onForceCloudPush && (
+              <button
+                onClick={onForceCloudPush}
+                className="px-3 py-2 rounded-xl bg-blue-600/30 hover:bg-blue-600/50 text-blue-200 text-xs font-semibold flex items-center gap-1.5 border border-blue-400/40 transition-all backdrop-blur-md shadow-sm"
+                title="Subir inmediatamente todos los datos de esta computadora a la nube de Firebase para que los vean los teléfonos"
+              >
+                <RefreshCw className="w-3.5 h-3.5 text-blue-300" />
+                <span>Subir a Nube</span>
+              </button>
+            )}
+            {onPullFromCloud && (
+              <button
+                onClick={onPullFromCloud}
+                className="px-3 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 text-purple-200 text-xs font-semibold flex items-center gap-1.5 border border-purple-400/30 transition-all backdrop-blur-md shadow-sm"
+                title="Bajar la versión más reciente desde la nube de Firebase"
+              >
+                <RotateCcw className="w-3.5 h-3.5 text-purple-300" />
+                <span>Recargar Nube</span>
+              </button>
+            )}
             <button
               onClick={onExportBackup}
               className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition-all backdrop-blur-md"
-              title="Descargar copia de seguridad"
+              title="Descargar copia de seguridad en archivo .json"
             >
               <Download className="w-3.5 h-3.5 text-blue-400" />
               <span>Exportar</span>
