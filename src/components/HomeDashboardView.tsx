@@ -38,6 +38,7 @@ import {
   Train,
   Mail,
   Bell,
+  Share2,
 } from 'lucide-react';
 import { MainTabType } from './BottomNavBar';
 import { CountryFlagBadge } from './CountryFlagBadge';
@@ -65,6 +66,7 @@ interface HomeDashboardViewProps {
   onOpenAddFlight: () => void;
   onOpenAddAttraction: (destId: string) => void;
   onOpenEmailReminders?: () => void;
+  onOpenShareTrip?: () => void;
 }
 
 interface Countdown {
@@ -91,6 +93,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
   onOpenAddFlight,
   onOpenAddAttraction,
   onOpenEmailReminders,
+  onOpenShareTrip,
 }) => {
   // Live clock tick
   const [currentTime, setCurrentTime] = useState<Date>(() => new Date());
@@ -159,7 +162,19 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 relative z-10">
+        <div className="flex flex-wrap items-center gap-2 relative z-10">
+          {onOpenShareTrip && (
+            <button
+              id="home-btn-share-trip"
+              onClick={onOpenShareTrip}
+              className="flex-1 sm:flex-none px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-emerald-600/30 active:scale-95 animate-pulse"
+              title="Compartir itinerario por WhatsApp o código QR para que lo vean en sus celulares"
+            >
+              <Share2 className="w-3.5 h-3.5 text-white" />
+              <span>Compartir Viaje</span>
+            </button>
+          )}
+
           <button
             id="home-btn-go-datamanager"
             onClick={() => onNavigateTab('dataManager')}

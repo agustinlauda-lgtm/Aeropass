@@ -33,6 +33,7 @@ import {
   Globe,
   Loader2,
   RefreshCw,
+  Share2,
 } from 'lucide-react';
 import {
   Flight,
@@ -70,6 +71,7 @@ interface DataManagerViewProps {
   onNavigateToTab?: (tab: string) => void;
   onForceCloudPush?: () => void;
   onPullFromCloud?: () => void;
+  onOpenShareTrip?: () => void;
 }
 
 export const DataManagerView: React.FC<DataManagerViewProps> = ({
@@ -91,6 +93,7 @@ export const DataManagerView: React.FC<DataManagerViewProps> = ({
   onNavigateToTab,
   onForceCloudPush,
   onPullFromCloud,
+  onOpenShareTrip,
 }) => {
   const notify = (msg: string) => {
     if (typeof onShowToast === 'function') {
@@ -543,6 +546,16 @@ export const DataManagerView: React.FC<DataManagerViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            {onOpenShareTrip && (
+              <button
+                onClick={onOpenShareTrip}
+                className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 border border-emerald-400/40 transition-all backdrop-blur-md shadow-lg shadow-emerald-600/30 active:scale-95"
+                title="Compartir itinerario por WhatsApp o código QR"
+              >
+                <Share2 className="w-3.5 h-3.5 text-white" />
+                <span>Compartir Viaje</span>
+              </button>
+            )}
             {onForceCloudPush && (
               <button
                 onClick={onForceCloudPush}

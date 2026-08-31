@@ -14,6 +14,7 @@ import {
   RefreshCw,
   Mail,
   Bell,
+  Share2,
 } from 'lucide-react';
 
 interface NavigationHeaderProps {
@@ -27,6 +28,7 @@ interface NavigationHeaderProps {
   onResetData: () => void;
   onOpenDataManager?: () => void;
   onOpenEmailReminders?: () => void;
+  onOpenShareTrip?: () => void;
   onGoHome?: () => void;
   nextFlightCountdown?: string;
   cloudSyncStatus?: 'connected' | 'syncing' | 'offline' | 'saved';
@@ -44,6 +46,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({
   onResetData,
   onOpenDataManager,
   onOpenEmailReminders,
+  onOpenShareTrip,
   onGoHome,
   nextFlightCountdown = 'Salida en 4h 12m (GRU)',
   cloudSyncStatus = 'connected',
@@ -109,6 +112,18 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({
                 : 'En Vivo'}
             </span>
           </button>
+
+          {/* Share Trip Button (Always Visible & Prominent) */}
+          {onOpenShareTrip && (
+            <button
+              onClick={onOpenShareTrip}
+              className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-emerald-600/30 active:scale-95 border border-emerald-400/40"
+              title="Compartir itinerario por WhatsApp, código QR o enlace web para que tus acompañantes lo vean en su celular"
+            >
+              <Share2 className="w-3.5 h-3.5 text-white" />
+              <span>Compartir</span>
+            </button>
+          )}
 
           {/* Quick Data Manager Button */}
           {onOpenDataManager && (

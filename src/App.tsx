@@ -26,6 +26,7 @@ import { DataManagerView } from './components/DataManagerView';
 import { ManualEntryModal, ModalType } from './components/ManualEntryModal';
 import { ArchitectureGuideModal } from './components/ArchitectureGuideModal';
 import { TravelEmailRemindersModal } from './components/TravelEmailRemindersModal';
+import { ShareTripModal } from './components/ShareTripModal';
 import { GmailReminderService } from './services/gmailReminderService';
 import { MobileFrameWrapper } from './components/MobileFrameWrapper';
 import { CheckCircle2 } from 'lucide-react';
@@ -66,6 +67,7 @@ export default function App() {
   const [targetDestIdForAttr, setTargetDestIdForAttr] = useState<string>('');
   const [isArchModalOpen, setIsArchModalOpen] = useState<boolean>(false);
   const [isEmailRemindersModalOpen, setIsEmailRemindersModalOpen] = useState<boolean>(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
 
   // Toast Notification & Sync Refs
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -684,6 +686,7 @@ export default function App() {
         onResetData={handleResetData}
         onOpenDataManager={() => handleNavigateTab('dataManager')}
         onOpenEmailReminders={() => setIsEmailRemindersModalOpen(true)}
+        onOpenShareTrip={() => setIsShareModalOpen(true)}
         onGoHome={() => handleNavigateTab('home')}
         nextFlightCountdown={nextFlightCountdownHeader}
         cloudSyncStatus={cloudSyncStatus}
@@ -723,6 +726,7 @@ export default function App() {
                 onOpenAddFlight={openAddFlight}
                 onOpenAddAttraction={openAddAttraction}
                 onOpenEmailReminders={() => setIsEmailRemindersModalOpen(true)}
+                onOpenShareTrip={() => setIsShareModalOpen(true)}
               />
             </motion.div>
           )}
@@ -875,6 +879,7 @@ export default function App() {
                 onNavigateToTab={(tab) => setActiveTab(tab as any)}
                 onForceCloudPush={handleForceCloudPush}
                 onPullFromCloud={handlePullFromCloud}
+                onOpenShareTrip={() => setIsShareModalOpen(true)}
               />
             </motion.div>
           )}
@@ -940,6 +945,21 @@ export default function App() {
         onClose={() => setIsEmailRemindersModalOpen(false)}
         flights={flights}
         trains={trains}
+      />
+
+      {/* Share Trip Modal (WhatsApp, QR Code, JSON Backup) */}
+      <ShareTripModal
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+        tripData={{
+          flights,
+          trains,
+          accommodations,
+          destinations,
+          documents,
+          itinerary,
+        }}
+        onShowToast={showToast}
       />
     </div>
   );
