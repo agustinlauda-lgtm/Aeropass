@@ -1,16 +1,46 @@
 import { Flight, TrainJourney, Destination, DocumentPass, ItineraryActivity, Accommodation } from '../types/trip';
 import { INITIAL_FLIGHTS, INITIAL_TRAINS, INITIAL_DESTINATIONS, INITIAL_DOCUMENTS, INITIAL_ITINERARY, INITIAL_ACCOMMODATIONS } from '../data/mockTripData';
 
+const DATA_VERSION = 'v15_europa_2026_all_destinations_complete';
+
 const STORAGE_KEYS = {
-  FLIGHTS: 'aeropass_flights_v10_full',
-  TRAINS: 'aeropass_trains_v10_full',
-  ACCOMMODATIONS: 'aeropass_accommodations_v10_full',
-  DESTINATIONS: 'aeropass_destinations_v10_full',
-  DOCUMENTS: 'aeropass_documents_v10_full',
-  ITINERARY: 'aeropass_itinerary_v10_full',
+  VERSION: 'aeropass_data_version_tag',
+  FLIGHTS: 'aeropass_flights_v15_full',
+  TRAINS: 'aeropass_trains_v15_full',
+  ACCOMMODATIONS: 'aeropass_accommodations_v15_full',
+  DESTINATIONS: 'aeropass_destinations_v15_full',
+  DOCUMENTS: 'aeropass_documents_v15_full',
+  ITINERARY: 'aeropass_itinerary_v15_full',
   OFFLINE_MODE_FLAG: 'aeropass_offline_mode',
   ACTIVE_TRIP_TITLE: 'aeropass_trip_title',
 };
+
+// Automatic version migration check to prevent outdated phone caches
+function checkAndMigrateVersion() {
+  try {
+    const savedVersion = localStorage.getItem(STORAGE_KEYS.VERSION);
+    if (savedVersion !== DATA_VERSION) {
+      // Clear old cached keys so latest code defaults take effect on all devices
+      Object.values(STORAGE_KEYS).forEach((key) => {
+        if (key !== STORAGE_KEYS.OFFLINE_MODE_FLAG) {
+          localStorage.removeItem(key);
+        }
+      });
+      // Also clean older legacy keys from v1-v11
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('aeropass_') && !k.includes('v12')) {
+          localStorage.removeItem(k);
+        }
+      }
+      localStorage.setItem(STORAGE_KEYS.VERSION, DATA_VERSION);
+    }
+  } catch (e) {
+    console.warn('Storage migration skipped', e);
+  }
+}
+
+checkAndMigrateVersion();
 
 export const StorageService = {
   getFlights(): Flight[] {
@@ -20,7 +50,7 @@ export const StorageService = {
         const parsed = JSON.parse(data);
         if (Array.isArray(parsed) && parsed.length > 0) {
           // Merge to ensure base terminal, aircraft and coordinates updates are reflected
-          return parsed.map((f: Flight) => {
+          const mapped: Flight[] = parsed.map((f: Flight) => {
             const base = INITIAL_FLIGHTS.find((initF) => initF.id === f.id);
             return {
               ...f,
@@ -29,6 +59,13 @@ export const StorageService = {
               pnrCode: f.pnrCode || base?.pnrCode,
             };
           });
+          // Also append any flights in INITIAL_FLIGHTS that are not in parsed data
+          INITIAL_FLIGHTS.forEach((initF) => {
+            if (!mapped.some((f) => f.id === initF.id)) {
+              mapped.push(initF);
+            }
+          });
+          return mapped;
         }
       }
     } catch {
